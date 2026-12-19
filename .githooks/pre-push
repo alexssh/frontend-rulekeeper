@@ -1,0 +1,10 @@
+#!/bin/sh
+# Stops a push with a broken plugin, and a push to main without a new version.
+# Turn it on once: git config core.hooksPath .githooks
+release=""
+while read -r _ _ remote_ref _; do
+  [ "$remote_ref" = "refs/heads/main" ] && release="--release"
+done
+root="$(git rev-parse --show-toplevel)"
+python3 "$root/tools/check.py" $release || exit 1
+exec node --test --test-reporter=dot "$root"/tests/*.test.mjs

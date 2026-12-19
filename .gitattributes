@@ -1,0 +1,3 @@
+# The scripts and the hashes of the template need the same line ends on each system.
+* text=auto eol=lf
+*.png binary

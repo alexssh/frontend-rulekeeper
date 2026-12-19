@@ -1,0 +1,12 @@
+# Node
+*.log
+*.log.*
+
+# System
+.DS_Store
+
+# Environment
+.env
+
+# Python
+__pycache__/

@@ -1,0 +1,17 @@
+{
+  "name": "frontend-rulekeeper",
+  "owner": {
+    "name": "Alex Sushkov",
+    "url": "https://github.com/alexssh"
+  },
+  "metadata": {
+    "description": "Claude plugins for any web repository."
+  },
+  "plugins": [
+    {
+      "name": "frontend-rulekeeper",
+      "source": "./",
+      "description": "Helps Claude remember how your web project works: writes down its decisions and rules, keeps them in order, and checks the code against them."
+    }
+  ]
+}
