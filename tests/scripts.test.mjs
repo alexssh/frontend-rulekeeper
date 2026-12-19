@@ -83,6 +83,15 @@ test('rules-check finds each kind of error, and skips the examples', (t) => {
   assert.equal(p.tool('rules-check').status, 1)
 })
 
+test('rules-check finds a wrong link in each Markdown file, and only its links', (t) => {
+  const p = ready(t)
+  p.write('README.md', '[a](docs/api.md#Use)\n[b](docs/nope.md)\n[c](https://x.y/z.md) [d](/site) [e]({{name}}.md)\n\nTODO: {{name}} `npm run nope` @docs/nope.md\n')
+  p.write('docs/api.md', '# Api\n\n## Use\n\n[f](../gone.md)\n\n```md\n[g](example.md)\n```\n')
+  p.write('.gitignore', 'out\n')
+  p.write('out/old.md', '[h](nope.md)\n')
+  assert.deepEqual(problems(p).map((item) => `${item.level} ${item.type} ${item.file}:${item.line}`), ['error link docs/api.md:5', 'error link README.md:2'])
+})
+
 test('rules-check names the rules of a change', (t) => {
   const p = ready(t)
   p.write('src/cart/new.ts', '')
