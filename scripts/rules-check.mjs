@@ -290,11 +290,14 @@ export function checkRules(root) {
       add('warning', 'package', entry[0], 1, `no document names the rules of the package ${name}. Import @${path.posix.relative(path.posix.dirname(entry[0]), usage)}, or write in gaps.md why not`, usage)
     }
   }
-  for (const file of docs) {
+  // The documents for people, for example the README and `docs`: only their links. A README goes out of date with no error.
+  const pages = files.filter((file) => file.endsWith('.md') && !docs.includes(file))
+  for (const file of [...docs, ...pages]) {
     const clean = withoutCode(text(file)).split('\n')
     clean.forEach((line, i) => {
       for (const [, raw] of line.matchAll(/\]\(<?([^)\s>]+)>?(?:\s+"[^"]*")?\)/g)) {
-        if (/^([a-z][a-z0-9+.-]*:|\/)/i.test(raw)) continue
+        // A URL, a path from the root of a site, or a place of a template such as `{{name}}`.
+        if (/^([a-z][a-z0-9+.-]*:|\/)|[{}$]/i.test(raw)) continue
         const [name, anchor] = raw.split('#')
         let decoded = name
         try {
@@ -306,6 +309,7 @@ export function checkRules(root) {
       }
       if (/(^|\s)TODO:/.test(line) && (entry.includes(file) || file.startsWith('.claude/'))) add('warning', 'todo', file, i + 1, 'a TODO: stays in the document')
     })
+    if (pages.includes(file)) continue
     text(file).split('\n').forEach((line, i) => {
       if (/\{\{(name|rules)\}\}/.test(line)) add('error', 'todo', file, i + 1, 'a place of the template is not filled')
       // Only the main document of the root: another package can have other scripts.
@@ -319,7 +323,7 @@ export function checkRules(root) {
   const order = { error: 0, warning: 1 }
   problems.sort((a, b) => order[a.level] - order[b.level] || a.file.localeCompare(b.file) || a.line - b.line)
   const session = [...loaded].map(([file, from]) => ({ file, from, lines: text(file).split('\n').length }))
-  return { problems, session, rules, files, docs }
+  return { problems, session, rules, files, docs, pages }
 }
 
 /** The rule files that apply to a list of files, and the files that no rule with `paths` names. */
@@ -406,7 +410,7 @@ function main() {
   else {
     console.log(`Project: ${root}`)
     for (const problem of result.problems) console.log(`${problem.level.toUpperCase()} ${problem.type} ${problem.file}:${problem.line} ${problem.message}`)
-    console.log(`${result.docs.length} documents, ${errors} errors, ${result.problems.length - errors} warnings`)
+    console.log(`${result.docs.length} documents, ${result.pages.length} other Markdown files, ${errors} errors, ${result.problems.length - errors} warnings`)
     console.log(`\nLoaded in each session: ${result.session.reduce((sum, file) => sum + file.lines, 0)} lines`)
     for (const file of result.session) console.log(`- ${file.file}: ${file.lines}`)
   }

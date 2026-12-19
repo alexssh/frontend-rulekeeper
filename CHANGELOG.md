@@ -1,5 +1,10 @@
 # Changelog
 
+### 1.0.1
+
+- Changed:
+  - `rules-check.mjs` finds the wrong links in each Markdown file of the project, for example in the README and in `docs`. Before, it read only the documents for Claude, so a link in a page for people broke with no error. The hook before a commit names such a link only when the commit changes the page or deletes its target
+
 ### 1.0.0
 
 - Added:
