@@ -73,7 +73,7 @@ node "<plugin>/scripts/template.mjs" record --skip "<file>=<reason>"
 
 Don't format the files of `.claude/shared`. Add the folder to the ignore file of the formatter of the project, for example `.prettierignore`, and name it in the plan. A formatted file gets another hash, and the update then sees a change of the user in each file.
 
-Read `shared/language.md` and `shared/knowledge.md` of the template before you write a document: they say how to write and where a fact goes. Then check the language:
+Read `shared/language.md`, `shared/knowledge.md` and `shared/documents.md` of the template before you write a document: they say how to write, where a fact goes, and how to form and split a file. Then check the language:
 
 ```bash
 node "<plugin>/scripts/language-check.mjs"

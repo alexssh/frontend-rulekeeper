@@ -1,5 +1,19 @@
 # Changelog
 
+### Unpublished
+
+- Added:
+  - A hook before a shell command names the rule files that apply to its files. Claude Code loads a rule with `paths` only for its file tools and a simple `cat`, so a change with `sed` or a script missed the rules
+  - `documents.md`: how to write `CLAUDE.md` and a rule file, how to split a rule file, and how to link the parts. Claude reads it only before such a change
+  - `rules-check` warns about a rule file or another document in `.claude` above 300 lines
+  - `rules-check` warns about an import from outside the repository, for example a package that a workspace links into `node_modules`. Claude skips it without an approval, and the check counted it as loaded
+- Changed:
+  - `CLAUDE.md` of the template: the imports of the shared rules have no description, because Claude loads their text anyway. The linked files say when to read them
+  - `knowledge.md`: the sections about `CLAUDE.md` and a rule file moved to `documents.md`. A rule has two or three sentences and does not describe the code
+  - `language.md` and `code-style.md`: shorter, with the same limits. Rules that say the same are joined
+  - The agent `rule-reviewer` starts without the main document of the project, and reads only the documents of its task. It needs Claude Code 2.1.271 or later, and an older version loads the document as before
+  - `knowledge.md`: the link `Start` and the `Connections` of a rule file are optional. A library of components often has no file that explains the rest, so a review reported a missing link that has no good target. The skill `project-write-rules` already let you leave them out
+
 ### 1.0.1
 
 - Changed:

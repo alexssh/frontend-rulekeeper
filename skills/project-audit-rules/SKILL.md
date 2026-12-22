@@ -69,6 +69,8 @@ Read the full text of each file of the scope, its frontmatter included. Write do
 
 Two of its warnings are questions for the user: a script that the section `Commands` doesn't have, and a package with rules that no document names.
 
+Its warnings `size` and `import` are `load` problems. For `size`, look at the sections of the file: propose a split by the files that need each part, or name the texts that only repeat the code. For an `import` outside the repository, propose a link with the moment to read it: Claude skips the import until the user approves it.
+
 For the check `Form`, run `node "${CLAUDE_PLUGIN_ROOT}/scripts/language-check.mjs"`. It finds long sentences, forbidden tenses and words, and words that the glossary replaces. It does nothing without `.claude/shared/language.md`. Its results are hints: read each place, and join the true ones of one file in one problem.
 
 Do the rest of the table yourself. A check that needs the code reads only the places that the rule names.

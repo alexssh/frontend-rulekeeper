@@ -107,7 +107,7 @@ Ask all questions in one message, with your proposed answer for each. Then show 
 node "${CLAUDE_PLUGIN_ROOT}/scripts/template.mjs" take <file> <file>
 ```
 
-3. Change the list of the shared rules in the main document: add the line of each new file and remove the line of each deleted one. Take the text of a new line from the template of the main document. When the main document is `CLAUDE.md` in the root, add `.claude/` to the path.
+3. Change the list of the shared rules in the main document: add the line of each new file and remove the line of each deleted one. Take the text of a new line from the template of the main document. When the changelog says that the author changed these lines, propose the new form of the whole list, and keep the lines of the project. When the main document is `CLAUDE.md` in the root, add `.claude/` to the path.
 4. Write the record, after all files have their new text. Add only what applies:
    - `--skip "<file>=<reason>"` for each file that the user doesn't want;
    - `--unskip <file>` for a file that comes back;

@@ -70,8 +70,9 @@ The skills change files only after you agree to a plan or to a change. One case 
 - **Scripts**: the skills run the files of the folder `scripts` with Node. They work only with the files of the project and with git.
 - **Agent** `rule-reviewer`: `project-review` starts one for each group of rules, ten at most, when two or more rule files apply or when the same session wrote the changes. It can only read files.
 - **Hook before a commit**: acts only on `git commit`, and checks the rule files of the project. It stops a commit that leaves a broken rule, one time for each problem and three times at most in a session. It asks you about a new file that usually has secrets, such as `.env`. It also reminds Claude of new code that no rule file names. It keeps a small file in the temporary folder of the system, so that it doesn't repeat itself.
+- **Hook before a shell command**: names the rule files that apply to the files of the command, one time for each rule file in a session. Claude Code loads these rules itself only for its file tools and for a simple `cat`. The hook never stops a command. It keeps a small file in the temporary folder too.
 - **Hook before a push**: acts only on `git push`, and asks you before a push to the main branch, a force push and a push that deletes a branch. It knows the active branch, so it sees also a `git push` without arguments.
-- **Hook at the start of a session**: tells Claude when the plugin has newer shared rules than the project, or older ones.
+- **Hook at the start of a session**: tells Claude when the plugin has newer shared rules than the project, or older ones. After Claude shortens a long session, it lets the other hook name the rules again.
 
 The hooks do nothing in a project without `.claude/shared/template.json`, the file that `project-setup` and `project-migrate` create. Without Node they don't run, and Claude Code shows an error of the hook.
 
@@ -86,6 +87,7 @@ The plugin collects no data and sends none: it has no server and no telemetry. O
 - **The hook stops a commit**: it names the broken rule. Ask Claude to fix it, or to run the same commit again when you want it as it is.
 - **A skill says that the plugin is older than the project**: another person updated the shared rules with a newer plugin. Update the plugin in `/plugin`, then start a new session.
 - **The review doesn't see a rule**: the `paths` of the rule file don't match the files. Run `/frontend-rulekeeper:project-audit-rules`.
+- **A rule file is too long**: `rules-check` warns above 300 lines. Ask Claude to split it with `/frontend-rulekeeper:project-write-rules`.
 - **Claude can't open a pull request**: run `gh auth login` in a terminal.
 - **The shared rules are behind the plugin**: run `/frontend-rulekeeper:project-update-shared`. It asks about each place that you changed too.
 

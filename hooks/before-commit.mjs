@@ -4,14 +4,10 @@
 //   goes through, so the agent can't get into a loop when the user wants the commit as it is.
 // - A new file that usually has secrets gives the decision to the user, each time: a commit goes to the remote at once.
 // - New code that no rule file names gives a reminder, one time in a session. It never stops the commit.
-import { existsSync, writeFileSync } from 'node:fs'
-import { createHash } from 'node:crypto'
-import { tmpdir } from 'node:os'
-import path from 'node:path'
-import { readJson } from '../scripts/shared/files.mjs'
 import { git } from '../scripts/shared/git.mjs'
 import { changedFiles, checkRules, globToRegExp, rulesFor } from '../scripts/rules-check.mjs'
 import { gitCommands } from './shared/git-command.mjs'
+import { openMemory } from './shared/memory.mjs'
 import { answer, ownProject, run } from './shared/run-hook.mjs'
 
 const MAX_STOPS = 3
@@ -19,18 +15,6 @@ const CODE = /\.(?:[cm]?[jt]sx?|vue|svelte|astro|s?css|less|html)$/
 const TEST = /(^|\/)(__tests__|tests?|e2e)\/|\.(test|spec|stories)\./
 const SECRET = /(^|\/)(\.env(\.[\w.-]+)?|[^/]+\.(pem|key|p12|pfx)|id_(rsa|dsa|ecdsa|ed25519))$/
 const EXAMPLE = /[.-](example|sample|template|dist)$/
-
-/** What the session knows already. A broken file counts as empty. */
-function openMemory(session, root) {
-  const key = createHash('sha1').update(`${session}\n${root}`).digest('hex').slice(0, 16)
-  const file = path.join(tmpdir(), `frontend-rulekeeper-${key}.json`)
-  let memory = {}
-  try {
-    if (existsSync(file)) memory = readJson(file)
-  } catch {}
-  const known = Array.isArray(memory.known) ? memory.known : []
-  return { known, stops: Number(memory.stops) || 0, save: (next) => writeFileSync(file, JSON.stringify(next)) }
-}
 
 run(({ tool_input: { command = '' } = {}, cwd, session_id: session = '' }) => {
   const [commit] = gitCommands(command, 'commit', cwd)
@@ -47,7 +31,7 @@ run(({ tool_input: { command = '' } = {}, cwd, session_id: session = '' }) => {
     return type === 'index' ? changed.includes(target) || deleted.includes(target) : deleted.includes(target)
   })
 
-  const memory = openMemory(session, root)
+  const memory = openMemory('commit', session, root)
   const list = broken.map((problem) => `- ${problem.file}:${problem.line} ${problem.message}`).join('\n')
   // Without the line: the same problem on another line is not a new one.
   const keys = broken.map(({ file, type, target, message }) => `${type} ${file} ${target ?? message}`)

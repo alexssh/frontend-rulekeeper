@@ -1,13 +1,16 @@
 // Tells Claude when the shared rules of the project and the plugin have different versions. Silent in each other case.
 import { status } from '../scripts/template.mjs'
+import { openMemory } from './shared/memory.mjs'
 import { answer, ownProject, run } from './shared/run-hook.mjs'
 
 // What the author of the plugin changed. A file that only the user changed is not news.
 const NEWS = new Set(['added', 'name taken', 'removed', 'removed, you changed it', 'author changed it', 'both changed it'])
 
-run(({ cwd }) => {
+run(({ cwd, source, session_id: session = '' }) => {
   const root = ownProject(cwd)
   if (!root) return
+  // The summary of a long session drops the rules with `paths`, so the hook `name-rules` names them again.
+  if (source === 'compact') return openMemory('rules', session, root).save({ known: [] })
   const { from, to, newer, files } = status(root)
   if (newer) {
     return answer('SessionStart', {

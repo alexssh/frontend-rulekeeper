@@ -22,6 +22,7 @@ Then change them by these rules:
    - the files of its group, or their diff;
    - the main document, the rules of the review, the rules of its group, and the glossary and the exceptions when the project has them.
 
+   Give the path of each document. The agent starts without the main document and its imports, so name also each imported document to the group `shared`.
    The agent has no shell, so write the diff into its task.
 
 2. Read the place and the rule of each candidate. A smaller model makes more mistakes, so do not report a candidate without this check.

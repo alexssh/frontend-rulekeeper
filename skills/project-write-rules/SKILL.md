@@ -76,7 +76,16 @@ The decisions, the rules and the limits of the feature.
 | `Start`        | A link. Leave it out when no file is the start                                                                                                      |
 | `Connections`  | Links where a file exists. Leave it out when there are none                                                                                         |
 
-Propose to split a file when its parts have different `paths` and a task usually needs only one part. Split it after a yes.
+Write what a reader of the code can't know: a limit, a prohibition, the reason of a decision, a hidden connection. Leave out how the code works.
+
+### Split or shorten a file
+
+Do it when the user asks, or propose it when a file has more than 300 lines, or when its parts have different `paths` and a task usually needs only one part. `rules-check.mjs` names the files above the limit.
+
+1. Read how to split, shorten and link in `.claude/shared/documents.md`. When the project doesn't have this file, read `${CLAUDE_PLUGIN_ROOT}/templates/claude/shared/documents.md`.
+2. Show the plan and wait for a yes: each new file with its `paths`, its sections and its number of lines, and the links that change.
+3. Split first, and move each section with its full text. Check that each file of the old `paths` still has a rule file: run `node "${CLAUDE_PLUGIN_ROOT}/scripts/rules-check.mjs" --files <file>` for some of them.
+4. Shorten in a separate step. Show each reason, limit and prohibition that you want to remove, and why. The user decides about each one. A text that only repeats the code needs no question of its own.
 
 ## 4. Update the index
 

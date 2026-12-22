@@ -8,7 +8,7 @@
 //        node rules-check.mjs --changed HEAD                    the same for the changes without a commit
 //
 // Exit code: 0 without errors, 1 with errors, 2 when the arguments are wrong.
-import { existsSync } from 'node:fs'
+import { existsSync, realpathSync } from 'node:fs'
 import path from 'node:path'
 import { fromRoot, isFile, read, readJson, slash } from './shared/files.mjs'
 import { git, projectFiles, projectRoot } from './shared/git.mjs'
@@ -18,6 +18,9 @@ const RULES = '.claude/rules/'
 export const INDEX = `${RULES}index.md`
 const LISTS = [INDEX, `${RULES}exceptions.md`, `${RULES}gaps.md`]
 const MAIN = ['.claude/CLAUDE.md', 'CLAUDE.md']
+
+/** The lines of a rule file or another document of Claude. Above them, a split helps. */
+export const MAX_LINES = 300
 
 const unquote = (text) => text.trim().replace(/^(['"])(.*)\1$/, '$2')
 
@@ -214,6 +217,12 @@ export function checkRules(root) {
   const ownDocs = files.filter((file) => /^\.claude\/(shared|references)\/.*\.md$/.test(file))
   const nested = files.filter((file) => /(^|\/)CLAUDE\.md$/.test(file) && !MAIN.includes(file))
 
+  // Claude loads an import from outside the project only after the user approves it, and the path can hide it behind a link:
+  // a package manager links a package of a workspace into node_modules.
+  const top = git(root, 'rev-parse', '--show-toplevel')
+  const home = realpathSync(top.ok ? path.resolve(top.out.trim()) : root)
+  const isOutside = (file) => path.relative(home, realpathSync(path.join(root, file))).split(path.sep)[0] === '..'
+
   // The imports of the main documents, and what they import.
   const loaded = new Map()
   const load = (file, from) => {
@@ -226,6 +235,7 @@ export function checkRules(root) {
         if (!/\.(md|mdc|txt|json|ya?ml)$/i.test(name) || /^[~/]/.test(name)) continue
         const target = slash(path.normalize(path.join(path.dirname(file), name)))
         if (!exists(target)) add('error', 'import', file, i + 1, `the import @${name} does not exist`, target)
+        else if (isOutside(target)) add('warning', 'import', file, i + 1, `the import @${name} opens a file outside the repository. Claude skips it without an approval of the user. Write a link, and when to read the file`, target)
         else if (!target.startsWith('..')) load(target, file)
       }
     })
@@ -287,7 +297,7 @@ export function checkRules(root) {
       const usage = `node_modules/${name}/docs/usage.md`
       if (!isFile(path.join(root, usage)) || !read(path.join(root, usage)).includes('CLAUDE.md')) continue
       if (docs.some((file) => text(file).includes(`node_modules/${name}/docs/`))) continue
-      add('warning', 'package', entry[0], 1, `no document names the rules of the package ${name}. Import @${path.posix.relative(path.posix.dirname(entry[0]), usage)}, or write in gaps.md why not`, usage)
+      add('warning', 'package', entry[0], 1, `no document names the rules of the package ${name}. Add a link to ${path.posix.relative(path.posix.dirname(entry[0]), usage)} and when to read it, or write in gaps.md why not`, usage)
     }
   }
   // The documents for people, for example the README and `docs`: only their links. A README goes out of date with no error.
@@ -318,6 +328,12 @@ export function checkRules(root) {
         if (!(name.replace(/[.:]+$/, '') in scripts)) add('error', 'command', file, i + 1, `package.json has no script ${name}`, name)
       }
     })
+  }
+
+  // The size. The list of the open points can grow, because only a plan needs it.
+  const size = (file) => text(file).trimEnd().split('\n').length
+  for (const file of new Set([...entry, ...ruleFiles, ...ownDocs])) {
+    if (file !== `${RULES}gaps.md` && size(file) > MAX_LINES) add('warning', 'size', file, 1, `${size(file)} lines, more than ${MAX_LINES}. Split it by the files that need each part, or remove what the code shows`)
   }
 
   const order = { error: 0, warning: 1 }

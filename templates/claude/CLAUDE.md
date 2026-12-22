@@ -59,14 +59,18 @@ TODO: Add each step as an item: a skill, a command or a check by hand, for examp
 
 The general rules of the work. The section `Shared rules and exceptions` of `knowledge.md` says how to change them.
 
-- @shared/work-with-user.md - how to agree on a plan, how to report and how to work for another agent. It prevents work on a wrong guess.
-- @shared/workflow.md - the steps of a change: the branch, the commit and the push. It shows which steps need a permission of the user.
-- [Pull request](shared/pull-request.md) - the review, the pull request, CI and the merge. Read it before each of these steps, because Claude does not load it.
-- [Release](shared/release.md) - the version, the changelog and the publish. Read it before a step with one of them, because Claude does not load it. TODO: Remove this line, the group `Release` and the file when the project has no versions. Remove only this note when it has them.
-- @shared/language.md - the language of the docs and of the JSDoc. It keeps the texts short and equal in style.
-- @shared/code-style.md - how to write code that a person understands on the first read. It sets clear code before short code.
-- @shared/documentation.md - what gets a JSDoc and how to write it. The reader then gets the fact at the point of use.
-- @shared/knowledge.md - where each fact goes. It prevents two copies that disagree.
+- @shared/work-with-user.md
+- @shared/workflow.md
+- @shared/language.md
+- @shared/code-style.md
+- @shared/documentation.md
+- @shared/knowledge.md
+
+Claude does not load these files. Read each one at its moment:
+
+- [Pull request](shared/pull-request.md): before a review, a pull request, a wait for CI or a merge.
+- [Release](shared/release.md): before a change of the version or the changelog, and before a publish. TODO: Remove this line, the group `Release` and the file when the project has no versions. Remove only this note when it has them.
+- [Documents](shared/documents.md): before you change this file, or create, split or shorten a rule file.
 
 ### Project rules
 
@@ -76,4 +80,4 @@ The general rules of the work. The section `Shared rules and exceptions` of `kno
 
 ### More documents
 
-- @references/glossary.md - the words of the project. They keep one word for one concept in the code and in the texts.
+- @references/glossary.md

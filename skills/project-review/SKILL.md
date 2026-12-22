@@ -15,7 +15,7 @@ Find the rules of the project first. Each project has its own set of files, so a
 
 | Source                   | What to read                                                                                                                    |
 | ------------------------ | ------------------------------------------------------------------------------------------------------------------------------- |
-| The main document        | `.claude/CLAUDE.md`, or `CLAUDE.md` or `AGENTS.md` in the root, with each document that it imports                              |
+| The main document        | `.claude/CLAUDE.md`, or `CLAUDE.md` or `AGENTS.md` in the root, with each document that it imports, and each one that it links for the scope |
 | The rules of the review  | See below                                                                                                                       |
 | `.claude/rules`          | Each rule file that applies to the scope                                                                                        |
 | `CLAUDE.md` in a folder  | The file of each folder that has a file of the scope                                                                            |
@@ -23,7 +23,7 @@ Find the rules of the project first. Each project has its own set of files, so a
 | The exceptions           | The cases where a rule does not apply, for example `.claude/rules/exceptions.md`. An exception is stronger than each other rule |
 | The known problems       | For example `.claude/rules/gaps.md`. Do not report them as new                                                                  |
 | `.claude/skills`         | The skills of the project that apply to the scope                                                                               |
-| The JSDoc of a package   | The exports that the scope uses, when the main document imports a document of this package                                      |
+| The JSDoc of a package   | The exports that the scope uses, when the main document imports or links a document of this package                             |
 
 When the project has no written rules, say that there is nothing to compare with, and stop. Propose the skill `frontend-rulekeeper:project-write-rules`. Do not use your own rules or the usual practice as the rules of the project.
 

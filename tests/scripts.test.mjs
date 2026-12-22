@@ -150,7 +150,7 @@ test('status gives each file its case, and merge joins both sides', (t) => {
   appendFileSync(p.file(shared('code-style.md')), 'mine\n')
   rmSync(p.file(shared('pull-request.md')))
   assert.deepEqual(cases(), {
-    'code-style.md': 'you changed it', 'documentation.md': 'skipped', 'dropped.md': 'removed, you changed it', 'knowledge.md': 'same',
+    'code-style.md': 'you changed it', 'documentation.md': 'skipped', 'documents.md': 'equal', 'dropped.md': 'removed, you changed it', 'knowledge.md': 'same',
     'language.md': 'both changed it', 'own.md': 'own', 'pull-request.md': 'you deleted it', 'release.md': 'added',
     'work-with-user.md': 'equal', 'workflow.md': 'author changed it',
   })
@@ -181,6 +181,7 @@ test('status gives each file its case, and merge joins both sides', (t) => {
   assert.equal(p.tool('template', 'take', 'language.md', '--overwrite').status, 0)
   assert.equal(p.tool('template', 'record', ...skips, ...keeps).status, 0)
   assert.equal(p.hook('session-start', {}), null)
+  assert.equal(p.hook('name-rules', { tool_input: { command: 'cat .claude/rules/a.md' } }), null)
 })
 
 test('migration: a backup one time, and each loss is visible', (t) => {
@@ -407,7 +408,7 @@ test('rules-check names the scripts and the packages that no document has', (t) 
   const found = problems(p).filter((item) => ['command', 'package'].includes(item.type)).map((item) => item.message)
   assert.equal(found.length, 2)
   assert.ok(found.some((text) => text.endsWith('package.json: build, deploy')), found.join('\n'))
-  assert.ok(found.some((text) => text.includes('@../node_modules/ui/docs/usage.md')))
+  assert.ok(found.some((text) => text.includes('../node_modules/ui/docs/usage.md')))
   appendFileSync(p.file('.claude/CLAUDE.md'), '\n@../node_modules/ui/docs/usage.md\n')
   assert.equal(problems(p).some((item) => item.type === 'package'), false)
 })
@@ -486,4 +487,43 @@ test('--changed HEAD works before the first commit', (t) => {
   const found = p.tool('rules-check', '--changed', 'HEAD', '--json')
   assert.ok(JSON.parse(found.stdout).files.includes('src/a.ts'), found.stderr)
   assert.equal(p.tool('language-check', '--changed', 'HEAD').status !== 2, true)
+})
+
+test('rules-check warns about an import behind a link to another repository', { skip: process.platform === 'win32' }, (t) => {
+  const p = ready(t)
+  const other = project(t, { 'docs/usage.md': '# Ui\n' })
+  p.write('node_modules/own/docs/usage.md', '# Own\n')
+  symlinkSync(other.root, p.file('node_modules/ui'))
+  appendFileSync(p.file('.claude/CLAUDE.md'), '\n@../node_modules/ui/docs/usage.md\n@../node_modules/own/docs/usage.md\n')
+  const result = JSON.parse(p.tool('rules-check', '--json').stdout)
+  assert.deepEqual(result.problems.filter((item) => item.type === 'import').map((item) => [item.level, item.target]), [['warning', 'node_modules/ui/docs/usage.md']])
+  const loaded = result.session.map((item) => item.file)
+  assert.ok(loaded.includes('node_modules/own/docs/usage.md') && !loaded.includes('node_modules/ui/docs/usage.md'))
+})
+
+test('rules-check warns about long rules, and not about the open points', (t) => {
+  const p = ready(t)
+  const rule = (name, lines) => p.write(`.claude/rules/${name}.md`, `---\npaths:\n  - 'src/cart/**'\n---\n\n# ${name}\n\nText.\n${'- x\n'.repeat(lines - 8)}`)
+  const sizes = () => problems(p).filter((item) => item.type === 'size').map((item) => item.message)
+  rule('a', 300)
+  rule('gaps', 400)
+  assert.equal(sizes().some((text) => /, more than 300/.test(text)), false)
+  rule('a', 301)
+  assert.equal(sizes().filter((text) => text.startsWith('301 lines, more than 300')).length, 1)
+})
+
+test('the hook names the rules of a shell command one time', (t) => {
+  const p = ready(t)
+  p.write('src/menu/menu.ts', '')
+  const hook = (command, more = {}) => p.hook('name-rules', { tool_input: { command }, ...more })?.additionalContext
+  for (const command of ['ls src', 'cat src/menu/menu.ts', 'echo src/cart/none.ts', 'cat /etc/hosts']) assert.equal(hook(command), undefined, command)
+  assert.match(hook("sed -i '' 's/a/b/' src/cart/cart.ts"), /- \.claude\/rules\/cart\.md\n/)
+  assert.equal(hook('cat src/cart/cart.ts'), undefined)
+  // Another agent has its own context, and a short summary drops the rules.
+  assert.match(hook('cd src/cart && cat cart.ts', { agent_id: 'a1' }), /cart\.md/)
+  assert.equal(p.hook('session-start', { source: 'compact' }), null)
+  assert.match(hook(`python3 - <<'E'\nopen("src/cart/cart.ts")\nE`), /cart\.md/)
+  // The command shows the rule itself.
+  assert.equal(hook('cat .claude/rules/cart.md', { agent_id: 'a2' }), undefined)
+  assert.equal(hook('cat src/cart/cart.ts', { agent_id: 'a2' }), undefined)
 })

@@ -1,5 +1,5 @@
 {
-  "description": "Checks the rule files before a commit, asks before a push that can change the main branch, and compares the shared rules of the project with the plugin.",
+  "description": "Names the rule files of the files that a shell command uses, checks the rule files before a commit, asks before a push that can change the main branch, and compares the shared rules of the project with the plugin.",
   "hooks": {
     "PreToolUse": [
       {
@@ -14,13 +14,18 @@
             "type": "command",
             "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/before-push.mjs\"",
             "timeout": 10
+          },
+          {
+            "type": "command",
+            "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/name-rules.mjs\"",
+            "timeout": 10
           }
         ]
       }
     ],
     "SessionStart": [
       {
-        "matcher": "startup",
+        "matcher": "startup|compact",
         "hooks": [
           {
             "type": "command",
