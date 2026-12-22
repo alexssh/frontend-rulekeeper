@@ -1,6 +1,6 @@
 # Setup and migration
 
-The steps that `project-setup` and `project-migrate` share: which skill does the work, the tools, the template of `.claude`, the versions, CI and git. Each skill says when to use a section. The main document is the `CLAUDE.md` of the project, in `.claude` or in the root.
+The steps that `project-setup` and `project-migrate` share: which skill does the work, the choices of the user, the tools, the template of `.claude`, the versions, CI and git. Each skill says when to use a section. The main document is the `CLAUDE.md` of the project, in `.claude` or in the root.
 
 ## A new project or an existing one
 
@@ -15,12 +15,23 @@ Both skills decide by this table, so they don't send the user back and forth:
 
 Switch one time at most. When the other skill sent the work to you and the table still disagrees, stop and ask the user.
 
+## Choices
+
+The user often selects here for the whole life of the project, so a proposed answer alone isn't enough. For the stack, a tool, the versions, the language, CI, the main document and a contradiction between two rules:
+
+- Give the proposed answer with its reason, then the consequences of it and of each real alternative, in one sentence each: what the user gets, what it costs, and how hard a later change is.
+- Write the consequences for this project, in plain words. Don't write general words such as "more flexible", and say which ones you didn't check.
+- Leave the consequences out when the answer is easy to change later, for example the name of a script.
+- When the user decided something else than you proposed, name a consequence that the user may not know, one time. Then follow the answer.
+
+The line `Decisions` of the plan repeats each important choice with its main consequence, so that the yes to the plan includes it.
+
 ## Tools
 
 A tool can do a part of the work: create the documents, check them, set the version or check a release. The skills work also without one.
 
 - **The user named a tool**: use it. The name is the yes.
-- **The user named none**: when a tool helps the project, propose it, with what it does and what it needs. Use it after a yes. After a no, do the work without it.
+- **The user named none**: when a tool helps the project, propose it by [Choices](#choices), with what it does and what it needs. Use it after a yes. After a no, do the work without it.
 
 Ask about a tool in the same message as the other questions of the skill, and name each tool in the plan. When the project doesn't meet a requirement of a tool, for example a version of Node, say it there.
 

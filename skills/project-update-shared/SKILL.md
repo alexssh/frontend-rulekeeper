@@ -81,6 +81,8 @@ Nothing shows which side changed a line. Show each difference, section by sectio
 
 A rule that the user changed on purpose often belongs in an exception. When the user keeps the own text of a rule, propose to keep the template text and write the difference in `.claude/rules/exceptions.md`. The next update then has fewer conflicts. Don't do this without a yes.
 
+In each question of this update, also for the action `ask`, say what follows from each answer: how the work of Claude in the project changes, what the user loses, and what the next updates do. For example, a text of the project can conflict again when the author changes the same place, and a skipped file never comes up again.
+
 ## 3. Show the plan
 
 Ask all questions in one message, with your proposed answer for each. Then show the plan and wait until the user agrees:
@@ -89,7 +91,7 @@ Ask all questions in one message, with your proposed answer for each. Then show 
 **Plan: update of the shared rules of <project>, <old version> → <new version>**
 
 - Take from the template: <files, with what changed and why>
-- Merge: <files, with the answer for each conflict>
+- Merge: <files, with the answer for each conflict and its consequence>
 - Add: <files, with the line in the main document>
 - Delete: <files, with the line in the main document>
 - Keep as a file of the project: <files, or "none">

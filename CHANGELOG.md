@@ -1,5 +1,14 @@
 # Changelog
 
+### Unpublished
+
+- Changed:
+  - `work-with-user.md`: the new section `Choices`. Claude writes the consequences of each option and of each important decision in a plan, not only the reason and the recommendation. The user then sees what an option costs and what is hard to undo before the yes. Small details and questions about a permission stay short
+  - `pull-request.md`: the solutions for a failed CI and for a conflict have their consequences
+  - `project-setup` and `project-migrate`: the questions explain the consequences of the answers, and the plan has the line `Decisions`
+  - `project-review` and `project-audit-rules`: each of two or more proposed changes has its consequences, and so has each answer to a question. The report also recommends one of them with the reason, and the user selects. It recommends none when the files do not show if the rule or the code is wrong
+  - `project-update-shared` and `project-write-rules`: the questions about a conflict, a skipped file, an exception and a removed rule say what follows from the answer
+
 ### 1.1.0
 
 - Added:

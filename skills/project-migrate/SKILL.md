@@ -95,13 +95,14 @@ An `ask` rule is stronger than an `allow` rule in Claude Code. When the user all
 
 ## 3. Ask and show the plan
 
-Ask all questions in one message, with your proposed answer for each: the contradictions, the main document, [the language](../../references/setup-and-migration.md#the-language) of the new documents, the versions, CI when there is none, the steps before a pull request, and facts that the files don't show. For these steps, propose the ones that the project already has in `CONTRIBUTING.md`, in the template of the pull request or in the documents for agents, or "none". For the language, propose the one that the documents and the commits of the project already have.
+Ask all questions in one message, with your proposed answer for each: the contradictions, the main document, [the language](../../references/setup-and-migration.md#the-language) of the new documents, the versions, CI when there is none, the steps before a pull request, and facts that the files don't show. For these steps, propose the ones that the project already has in `CONTRIBUTING.md`, in the template of the pull request or in the documents for agents, or "none". For the language, propose the one that the documents and the commits of the project already have. Write the consequences of the answers by [Choices](../../references/setup-and-migration.md#choices). For a contradiction, say how the work of Claude changes with each rule.
 
 Then show the plan and wait until the user agrees:
 
 ```md
 **Plan: migration of <project>**
 
+- Decisions: <each contradiction and each other important choice, with the answer, its reason and its main consequence>
 - Git: <the branch, or the commit that comes first>
 - Tools: <each tool with its purpose and its requirements, or "none">
 - Table: <each section, rule and setting with its new place>

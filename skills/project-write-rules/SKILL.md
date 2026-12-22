@@ -85,7 +85,7 @@ Do it when the user asks, or propose it when a file has more than 300 lines, or 
 1. Read how to split, shorten and link in `.claude/shared/documents.md`. When the project doesn't have this file, read `${CLAUDE_PLUGIN_ROOT}/templates/claude/shared/documents.md`.
 2. Show the plan and wait for a yes: each new file with its `paths`, its sections and its number of lines, and the links that change.
 3. Split first, and move each section with its full text. Check that each file of the old `paths` still has a rule file: run `node "${CLAUDE_PLUGIN_ROOT}/scripts/rules-check.mjs" --files <file>` for some of them.
-4. Shorten in a separate step. Show each reason, limit and prohibition that you want to remove, and why. The user decides about each one. A text that only repeats the code needs no question of its own.
+4. Shorten in a separate step. Show each reason, limit and prohibition that you want to remove, why, and what can go wrong without it. The user decides about each one. A text that only repeats the code needs no question of its own.
 
 ## 4. Update the index
 
@@ -107,7 +107,7 @@ For an index in another form, change the line by hand when you add, rename or de
 
 ## Exceptions
 
-An exception is stronger than each other rule, so add one only after the user agrees. Write it in the file of the project for exceptions. When there is none, propose `.claude/rules/exceptions.md`, or a note next to the rule. It's for one case where the rule stays. When the rule is wrong for the whole project, change the rule itself. An exception names the rule, the case and the reason:
+An exception is stronger than each other rule, so add one only after the user agrees. Say first what the rule no longer protects in this case, and what a change of the rule itself does instead. Write it in the file of the project for exceptions. When there is none, propose `.claude/rules/exceptions.md`, or a note next to the rule. It's for one case where the rule stays. When the rule is wrong for the whole project, change the rule itself. An exception names the rule, the case and the reason:
 
 ```md
 - American spelling: use the British spelling in `docs/uk`. The readers of these pages are in the United Kingdom.

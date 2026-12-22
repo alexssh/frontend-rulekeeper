@@ -89,7 +89,7 @@ Do the rest of the table yourself. A check that needs the code reads only the pl
 ### How to check the use
 
 - Check a name with a search of the whole repository, without `node_modules` and the build.
-- For "the code breaks a rule in most places", count the places that follow the rule and the places that break it, with a search. Report the numbers. Don't decide which side is right: ask the user.
+- For "the code breaks a rule in most places", count the places that follow the rule and the places that break it, with a search. Report the numbers. The numbers don't show which side is right: ask the user.
 - For more than ten rule files, you can give the check of the facts to the agents `frontend-rulekeeper:rule-reviewer`, ten at most. Give each one some rule files and the files that their `paths` match. Take only its candidates of the type `false fact`, and check each one yourself.
 
 ### Check each candidate
@@ -122,8 +122,10 @@ Write the report in the language of the user. When the project has its own rules
 
 ### Proposed changes
 
-- Write one change without a letter. Give a letter to each change when there are two or more, and do not select one for the user.
-- For an `ignored` rule, give two changes: change the rule, or fix the code. For the second, `frontend-rulekeeper:project-review` finds the places, and a normal task fixes them.
+- Write one change without a letter. Give a letter to each change when there are two or more, and recommend one with the reason. The user selects: do not make a change because you recommend it.
+- Write the consequences of each change with a letter: what it gives, what it costs or leaves open, and what else must change. The user selects by them, so write them for this project. For one change without a letter, write them only when it does more than fix the problem.
+- Recommend none when the files do not show if the rule or the code is wrong, or which of two rules is right. Write `Recommended: none`, and what the user must decide first.
+- For an `ignored` rule, give two changes: change the rule, or fix the code. For the second, `frontend-rulekeeper:project-review` finds the places, and a normal task fixes them. Recommend one only when the files show which side is right, not by the numbers alone.
 - Propose an exception when the rule stays and one case differs. Propose a change of the rule when it is wrong for the whole project.
 - Propose `paths` for a rule that only some files need.
 
@@ -153,12 +155,13 @@ Loaded in each session: <files>, <N> lines.
 - Place: `file:line`
 - Finding: <what is wrong>
 - Proposed changes:
-  - **A:** <change>. Why: <reason>
-  - **B:** <change>. Why: <reason>
+  - **A:** <change>. Why: <reason>. Consequences: <what follows from it>
+  - **B:** <change>. Why: <reason>. Consequences: <what follows from it>
+  - Recommended: <the letter and the reason, or "none" and what the user must decide first>
 
 **Questions**
 
-- <a question with the possible answers, or "none">
+- <a question with the possible answers and the consequences of each, or "none">
 
 **Files read**
 

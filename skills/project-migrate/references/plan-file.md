@@ -2,7 +2,7 @@
 
 Another session or another model runs the migration from this file. It doesn't see the conversation, and it may not have this skill.
 
-- Write each decision with its result, not "as discussed".
+- Write each decision with its result, its reason and its main consequence, not "as discussed".
 - Write the exact commands, paths and texts. Copy the commands and the rules from the skill and from `setup-and-migration.md` into the file, and don't link to them.
 - Put each section, rule and setting of the user into the table. Write the new text when it differs from the old one.
 - Write paths as code, not as links: a check of the documents can read each link of a Markdown file.
@@ -43,7 +43,7 @@ Do the steps in order, and mark each one with `[x]` when it's done. Ask the user
 
 - Tools: <each tool, what it does, its requirements and its docs, or "none">
 - Main document: <path>
-- Contradictions: <the rule of the user, the other rule, the answer>
+- Contradictions: <the rule of the user, the other rule, the answer, its reason and its main consequence>
 - Language: <the answer>
 - Versions: <the answer, with the steps>
 - CI: <the answer>

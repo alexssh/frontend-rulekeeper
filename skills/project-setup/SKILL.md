@@ -38,7 +38,7 @@ Check the tools too: `node --version` and the package managers. Then find the st
 
 ## 2. Ask what the user needs
 
-Ask in one message, and propose an answer to each question, so that the user can reply "yes to all". Leave out a question that the user or the README already answered.
+Ask in one message, and propose an answer to each question, so that the user can reply "yes to all". Write the consequences of the answers by [Choices](../../references/setup-and-migration.md#choices). Leave out a question that the user or the README already answered.
 
 1. **The project**: what is it, who uses it, and what is its name?
 2. **The type**: a site, an app, a library, or something else?
@@ -62,6 +62,7 @@ Then show the plan and wait until the user agrees:
 **Plan: <project>**
 
 - Project: <what it is, the type, the stack>
+- Decisions: <each important choice, with its reason and its main consequence>
 - Git: <the branch of the work, and where the commit goes>
 - Scaffold: `<the command>`
 - Dependencies: <each package that the scaffold doesn't bring, with its purpose>
