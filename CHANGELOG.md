@@ -1,6 +1,6 @@
 # Changelog
 
-### Unpublished
+### 1.2.0
 
 - Changed:
   - `work-with-user.md`: the new section `Choices`. Claude writes the consequences of each option and of each important decision in a plan, not only the reason and the recommendation. The user then sees what an option costs and what is hard to undo before the yes. Small details and questions about a permission stay short
