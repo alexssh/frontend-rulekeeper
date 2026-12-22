@@ -1,6 +1,6 @@
 # Changelog
 
-### Unpublished
+### 1.1.0
 
 - Added:
   - A hook before a shell command names the rule files that apply to its files. Claude Code loads a rule with `paths` only for its file tools and a simple `cat`, so a change with `sed` or a script missed the rules
