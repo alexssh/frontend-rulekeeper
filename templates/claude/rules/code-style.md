@@ -1,6 +1,7 @@
 # Code style
 
 How to write code that a person understands on the first read.
+The file belongs to the project. Change a rule here when it does not fit, and do not write an exception for it.
 The formatter and the linter of the project decide the form, and this file decides the rest. The comments are in [`documentation.md`](documentation.md).
 
 ## Clear before short

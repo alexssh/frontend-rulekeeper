@@ -46,7 +46,7 @@ When the install fails, show the error and ask. Don't copy the files of the tool
 
 ## The template
 
-The folder [`templates/claude`](../templates/claude) of this plugin is the `.claude` of a new project: the main document, the shared rules, the rule lists and the settings. `<plugin>` is the folder of this plugin: this file is `<plugin>/references/setup-and-migration.md`. Use the full path in each command.
+The folder [`templates/claude`](../templates/claude) of this plugin is the `.claude` of a new project: the main document, the workflow, the shared rules, the rule lists and the settings. `<plugin>` is the folder of this plugin: this file is `<plugin>/references/setup-and-migration.md`. Use the full path in each command.
 
 Copy only the files that the project doesn't have. The command never overwrites a file of the user, and it writes [the record](#the-record):
 
@@ -66,7 +66,7 @@ Then fill the template:
 
 - `{{name}}` in `CLAUDE.md`: the name of the project.
 - `{{rules}}` in `rules/index.md`: run `node "<plugin>/scripts/template.mjs" index`, after the project has its rule files. It writes a line for each one from its title and its first sentence, and keeps the other lines.
-- Each `TODO:`: by [The main document](#the-main-document) and [Versions](#versions).
+- Each `TODO:`: by [The main document](#the-main-document), [The workflow](#the-workflow) and [Versions](#versions).
 
 ### The record
 
@@ -100,14 +100,16 @@ English is the default. The shared rules stay in English in each project: the pl
 
 When the user selects another language:
 
-- Write in it the text of the main document, the rules, the glossary, the open points, `docs`, the JSDoc and the comments.
+- Write in it the text of the main document, the workflow, the rules, the glossary, the open points, `docs`, the JSDoc and the comments.
 - Keep the headings of the template and the labels `Start` and `Connections` in English. The shared rules and the scripts find the sections by these names.
 - Keep the names in the code in English, unless the project has another custom.
-- Write this exception into `.claude/rules/exceptions.md`, in the place of the line `The project has no exceptions.` Remove the commits from it when the user wants them in English:
+- Write this exception into `.claude/rules/exceptions.md`, in the place of the line `The project has no exceptions.`:
 
 ```md
-- `language.md`, the language: write the documents, the JSDoc, the comments, the changelog, the commits and the pull requests in <language>. The sections `Sentences` and `Grammar` are for English, so follow only their meaning: short sentences and one thought in each. `.claude/shared` and the headings of the template stay in English. The user selected this language.
+- `language.md`, the language: write the documents, the JSDoc, the comments and the changelog in <language>. The sections `Sentences` and `Grammar` are for English, so follow only their meaning: short sentences and one thought in each. `.claude/shared` and the headings of the template stay in English. The user selected this language.
 ```
+
+The language of the commits and the pull requests is in `workflow.md`, in `Commit and push` and `Pull request`. Change it there when the user wants another one.
 
 `language-check.mjs` reads only English. It skips a file in another language, and names it.
 
@@ -118,30 +120,59 @@ It comes with a `TODO:` in each place that only this project can fill. Replace e
 - **Description**: two or three sentences. What it is, who uses it, what it's built with.
 - **Structure**: only what the names of the folders don't say. One or two lines are enough for a small project.
 - **Commands**: each script of `package.json` in the group of its moment, in a `bash` block. `rules-check.mjs` names the ones that are not there. Read the command behind a script first: a check that writes files belongs to `Fixes`. Remove the examples and the empty groups.
-- **CI**: what starts it and what it does. Without CI, write `The project has no CI.` and remove the table.
-- **Before a pull request**: the steps that the user named, one item for each: a skill, a command or a check by hand. Make sure that each skill and command exists. Without steps, remove the section.
 
-The paths of the template start in `.claude`. When the main document is `CLAUDE.md` in the root, add `.claude/` to each path of its sections, for example `@.claude/shared/workflow.md`.
+The paths of the template start in `.claude`. When the main document is `CLAUDE.md` in the root, add `.claude/` to each path of its sections, for example `@.claude/workflow.md`.
 
 Write each open point in `.claude/rules/gaps.md`, for example "The host is not selected". Don't leave it as a `TODO:`, because an agent reads a `TODO:` as a fact.
 
+### The workflow
+
+`.claude/workflow.md` says how a change goes from the branch to the release. The template brings a standard text: a branch for each change, a review and a pull request, and a question before each commit, pull request and merge. It's a start, not a rule of the plugin. The user decides, and the file belongs to the project after the copy: the record doesn't have it, and no update changes it.
+
+Describe the standard way to the user in a few lines, then ask what differs. Leave out a question that the files, the history of git or the user already answered:
+
+1. **Branches**: a branch for each change, one permanent branch such as `dev`, or work in the main branch? What is the main branch?
+2. **Permissions**: what can Claude do without a question: a commit, a push, a pull request, a merge?
+3. **Review**: when does a review run, and does the project need more steps before a pull request, for example a security review, e2e tests or a check by hand?
+4. **Merge**: through a pull request or not, and with a merge commit, a squash or a rebase?
+5. **CI**: what starts it, and what does it do after the merge?
+6. **Release**: how does a version look, who publishes it, and does a release get a git tag? Only for a project [with versions](#versions).
+
+Then change the text of the file by the answers:
+
+- Change the rule itself. Don't leave the standard rule with an exception next to it, and don't write the difference into `exceptions.md`.
+- Change each place that the answer touches: the way of the branches is also in `Permissions`, `Commit and push` and `Merge`.
+- Remove a section that the project doesn't use. Without CI, write `The project has no CI. The group "Checks" on the last commit replaces it.`
+- Make sure that each skill and command that the file names exists.
+- An answer "not decided yet" keeps the standard text, and goes into `gaps.md`.
+
+An `ask` rule of `settings.json` and the hook before a push still ask before a merge and a push to the main branch, also when `workflow.md` permits them. Tell the user when the answers permit one of them. The user can remove the `ask` rule, but not the question of the hook.
+
+### The code and the JSDoc
+
+`.claude/rules/code-style.md` and `.claude/rules/documentation.md` say how to write the code, the JSDoc and the comments. The template brings a standard text. Like `workflow.md`, both files belong to the project after the copy, and no update changes them.
+
+- In a new project, keep the standard text. Tell the user that they can change it.
+- When the documents have another [language](#the-language), translate both files.
+- In a project with code, compare the text with the rules and the code of the project. When they differ, ask the user which one is right, and change the rule itself. Don't write an exception for it.
+
 ## Versions
 
-The line of `shared/release.md` and the group `Release` of the main document have a `TODO:` for this choice.
+The section `Release` of `workflow.md` and the group `Release` of the main document have a `TODO:` for this choice.
 
 **Without versions**, also when the user hasn't decided:
 
-- Delete `.claude/shared/release.md`, its line and the group `Release` in the main document. Then run the command of [the record](#the-record) with `--skip "release.md=The project has no versions."`.
+- Remove the section `Release` of `workflow.md`, the steps that name it, and the group `Release` in the main document.
 - Create no `CHANGELOG.md` and no scripts for a release, and don't bring the subject up again.
 - Leave the number in `package.json` as it is. Nobody changes it.
 
 **With versions**:
 
-- Keep the file and its line, and remove the `TODO:` note.
+- Keep the section `Release` of `workflow.md`, change it by the answers, and remove its `TODO:` note.
 - Create `CHANGELOG.md` with the title and an empty section `### Unpublished`, when the project has no changelog.
 - With a tool for the version or the release: add its scripts, for example `version:bump` and `release:check`.
-- Without a tool: the skill `frontend-rulekeeper:project-version` sets the version. Name it in the group `Release`, and write also the steps by hand for a person without the plugin: the new section of the changelog, the number in `package.json` and the lockfile, the tag.
-- Describe them in the group `Release` of the main document, and remove its `TODO:`.
+- Without a tool: the skill `frontend-rulekeeper:project-version` sets the version. Name it in the group `Release`, and write also the steps by hand for a person without the plugin: the new section of the changelog, the number in `package.json` and the lockfile.
+- Write the commands into the group `Release` of the main document, and remove its `TODO:`. The order of the steps is in `workflow.md`.
 
 ## CI
 
@@ -156,7 +187,7 @@ For another CI service, write the open point in `gaps.md` and offer to help late
 
 ## Git
 
-These rules apply from the start, also before the documents of the project exist.
+These rules apply from the start, also before the documents of the project exist. When the project already has a way to work, for example a permanent branch `dev`, follow it instead of `<branch>` and of the pull request below.
 
 `<branch>` is `chore/setup` for a new project and `chore/claude-docs` for a migration.
 
@@ -197,20 +228,24 @@ When the main branch has another name, for example `master`, use that name. When
 
 | Where the commit is           | What to do                                                                                                                                                                               |
 | ----------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| In the main branch, a remote  | Push the main branch at once. It's the only push to it: without it, a pull request has nothing to compare with. `workflow.md` allows it                                                  |
+| In the main branch, a remote  | Push the main branch at once: without it, a pull request has nothing to compare with                                                                                                     |
 | In the main branch, no remote | Say that a push and a pull request need a remote. Go on with [A project without a remote](#a-project-without-a-remote)                                                                   |
-| In another branch, a remote   | Push the branch. Then ask in the language of the user: "Continue with changes, open a pull request, or open it and merge it when CI passes?" Follow `shared/pull-request.md` after a yes |
+| In another branch, a remote   | Push the branch, then go on by `.claude/workflow.md` of the project                                                                                                                      |
 | In another branch, no remote  | Offer to merge it into the local main branch                                                                                                                                             |
 
 - Never use a force push, and don't change commits that exist.
 - Don't create the repository on GitHub. Tell the user how, when they ask.
 
-End with one sentence about the next task: it starts with a new branch from the main branch, and the main branch changes only through a pull request. Without a remote, describe the exception below instead.
+End with one sentence about the next task: how it starts by `workflow.md` of the project.
 
 ### A project without a remote
 
-`shared/workflow.md` of the template starts each branch from the remote and merges it only through a pull request. Without a remote, nobody can follow that. Show this exception in the plan, and write it into `.claude/rules/exceptions.md` before the commit, in the place of the line `The project has no exceptions.`:
+The standard text of `workflow.md` starts each branch from the remote and merges it only through a pull request. Without a remote, nobody can follow that. Show this in the plan, and change `workflow.md` before the commit:
 
-```md
-- `workflow.md` and `pull-request.md`, the branch, the push and the pull request: the project has no remote. Start a branch from the local main branch and skip the push. Compare the branch with the local main branch in a review. Skip the pull request and CI, and run the group `Checks` instead. Merge the branch into the local main branch after the user gives permission. Remove this exception when it gets one.
-```
+- `Branches`: start a branch from the local main branch.
+- `Commit and push`: no push.
+- `Review`: compare the branch with the local main branch.
+- `Pull request` and `CI`: remove them. The group `Checks` runs before the merge instead.
+- `Merge`: merge the branch into the local main branch after the permission of the user.
+
+Write into `gaps.md` that the project has no remote, and that these sections change when it gets one.

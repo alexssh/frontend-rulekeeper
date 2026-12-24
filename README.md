@@ -49,7 +49,7 @@ You can also ask in your own words, in any language:
 - `/frontend-rulekeeper:project-migrate`: adds the same documents to a project that exists. It keeps your rules, settings, skills and docs, and changes no code. It can save the plan to `.project-migration.md` for another session or model. It deletes nothing: at the end you delete the backup by hand.
 - `/frontend-rulekeeper:project-write-rules`: writes the rules of a feature or of the project, the exceptions and the open points. Claude also uses it during the work on a feature, so that the rules change together with the code. It works in any web repository.
 - `/frontend-rulekeeper:project-review`: reviews a change or the project against its own rules, with the commands that the project names. It changes no file.
-- `/frontend-rulekeeper:project-update-shared`: brings the new version of the shared rules from the plugin into `.claude/shared`. It keeps your changes, brings the changes of the plugin, and asks about each file where both differ, and about each file that the plugin added or removed.
+- `/frontend-rulekeeper:project-update-shared`: brings the new version of the shared rules from the plugin into `.claude/shared`. It keeps your changes, brings the changes of the plugin, and asks about each file where both differ, and about each file that the plugin added or removed. A shared file that became a file of your project moves there with your changes.
 - `/frontend-rulekeeper:project-audit-rules`: audits the rules themselves: contradictions, duplicates, false facts, rules that no file uses or that the code ignores, and rules that load in each session without a need. It changes no file.
 - `/frontend-rulekeeper:project-version`: sets the next version in `package.json`, the lockfile and `CHANGELOG.md`, or prints the changes of a version for a pull request. It doesn't commit, tag or publish.
 - `/frontend-rulekeeper:project-wait-ci`: waits for the checks of a pull request on GitHub, 30 minutes at most. Claude uses it itself after it opens a pull request. It changes nothing.
@@ -58,12 +58,12 @@ You can also ask in your own words, in any language:
 
 The skills change files only after you agree to a plan or to a change. One case differs: during the work on a feature, Claude also writes into the rule files of `.claude/rules`, and shows you these lines before the commit.
 
-- **Documents**: `CLAUDE.md` and the folder `.claude` with the rules, the glossary and the open points. The migration makes a backup first.
+- **Documents**: `CLAUDE.md` and the folder `.claude` with the workflow, the rules, the glossary and the open points. The migration makes a backup first.
 - **Permissions**: `.claude/settings.json` gets `ask` rules, so that Claude Code asks before the usual forms of a command that deletes work, a force push, a push to the main branch, a merge, a rebase or a publish. The rules compare the text of a command in Bash, so they can miss a rare form, and they don't cover PowerShell. They are a help, not a lock: protect the main branch on the server too. The plugin never adds an `allow` rule and removes none of your settings.
 - **The project**: a new project gets its scaffold, dependencies and scripts. A migration changes no code. It adds a tool, a script or a CI workflow only when you want it.
-- **Git**: the template tells Claude to work in a branch and to ask before each commit. The yes to a commit includes its push. Claude asks before it opens a pull request and before it merges one.
-- **Merge**: Claude merges without a question only when you asked for the pull request and the merge together. A merge can start a deploy, so Claude names it first.
-- **Fixes for CI**: after you agreed to a pull request, Claude can commit and push a maximum of three fixes for a failed CI without a question.
+- **Workflow**: `.claude/workflow.md` says how your project works: the branches, what Claude can do without a question, the review, the pull request, CI, the merge and the release. The skills ask you about it, and the file belongs to the project: no update of the plugin changes it.
+- **Code and JSDoc**: `.claude/rules/code-style.md` and `.claude/rules/documentation.md` say how to write the code and its JSDoc. The plugin brings a standard text, and the files belong to the project too.
+- **Git**: when `workflow.md` doesn't say something else, Claude asks before a commit, a push, a pull request, a merge and a publish. The standard text of the file works in a branch for each change. There the yes to a commit includes its push, and the yes to a pull request includes a maximum of three fixes for a failed CI. A merge needs its own yes, or a request for both together.
 
 ## What runs on your computer
 

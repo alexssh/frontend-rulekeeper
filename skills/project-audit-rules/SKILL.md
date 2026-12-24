@@ -20,6 +20,7 @@ Find all the rules first. Each project has its own set of files, so a file of th
 | ------------------------ | ----------------------------------------------------------------------------------------------------------- |
 | The main document        | `.claude/CLAUDE.md`, or `CLAUDE.md` or `AGENTS.md` in the root, with each document that it imports or links |
 | The shared rules         | For example `.claude/shared`                                                                                |
+| The workflow             | For example `.claude/workflow.md`                                                                           |
 | The rule files           | `.claude/rules`, and the `CLAUDE.md` files in subfolders                                                    |
 | The lists                | The index of the rules, the exceptions, the open points, the glossary                                       |
 | The settings             | `.claude/settings.json`: the permissions that a rule names                                                  |

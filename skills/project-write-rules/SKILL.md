@@ -10,7 +10,7 @@ The project is stronger than the skill: when it has rules about its documents, o
 
 Change a file only after the user agrees to the text, unless the user already gave it. A fix that the user selected from a report, with its text, is the agreement.
 
-During the work on a feature, the rules are a part of the change. When the rules of the project let you write them without a question, for example in `.claude/shared/knowledge.md`, write them and show them in the report: the user accepts them together with the code. Without such a rule, show the text at the end of the change and ask one time. An exception and a change of a shared rule always need a yes first.
+During the work on a feature, the rules are a part of the change. When the rules of the project let you write them without a question, for example in `.claude/shared/knowledge.md`, write them and show them in the report: the user accepts them together with the code. Without such a rule, show the text at the end of the change and ask one time. An exception, a change of a shared rule and a change of a rule for the whole project, for example `code-style.md` or `workflow.md`, always need a yes first.
 
 ## Know the project
 

@@ -1,5 +1,23 @@
 # Changelog
 
+### 2.0.0
+
+- Changed:
+  - The plugin no longer decides how a project works. The workflow is now one file of the project, `.claude/workflow.md`: the branches, the permissions, the commit, the review, the pull request, CI, the merge and the release. The template brings a standard text, and each project changes it. No update of the plugin touches the file. Before, each project with another way had to write exceptions from the shared rules
+  - The standard text has no step for a git tag. A project that needs one writes it into its `workflow.md`
+  - `code-style.md` and `documentation.md` moved from `.claude/shared` to `.claude/rules`, and belong to the project. The template brings the standard text, and the project changes the rule itself. Before, most projects needed exceptions from them. Claude loads both files without an import, and asks before it changes them
+  - `language.md` no longer decides the language of the commits and the pull requests. The standard text of `workflow.md` says English. When an exception of the project gives them another language, write this language into `workflow.md`
+  - `knowledge.md` no longer says when the user accepts the rules. `workflow.md` says it
+  - `documents.md`: the sections of `workflow.md` are a proposal, and the project decides its form
+  - `project-update-shared`: moves a shared file into the project when the changelog says so, together with its exceptions, before it deletes the old file
+  - `work-with-user.md`: the new section `Permissions`. It says what a permission is, and keeps the questions before a command that deletes work and the rules about secrets. When `workflow.md` has no answer, Claude asks and proposes to write the answer there
+  - `knowledge.md` and `documents.md`: the place and the form of `workflow.md`
+  - `CLAUDE.md` of the template: the sections `CI` and `Before a pull request` moved to `workflow.md`. The commands stay
+  - `project-setup` and `project-migrate`: they ask about the workflow and write the answers into the file. `project-migrate` proposes the way that the project already has
+- Removed:
+  - `workflow.md`, `pull-request.md` and `release.md` from `.claude/shared`. **Caution: move the rules first.** The project has no workflow when you only delete these files. Before the deletion, copy `templates/claude/workflow.md` of the plugin to `.claude/workflow.md`. Then move into it the changes of the project in the three files, their exceptions from `exceptions.md`, and the sections `CI`, `Before a pull request` and the steps of `Release` from `CLAUDE.md`. Import it in `CLAUDE.md` with `@workflow.md`
+  - `code-style.md` and `documentation.md` from `.claude/shared`. **Caution: move them too.** Move the two files of the project to `.claude/rules`, put their exceptions into them, and correct the links. Remove their imports from `CLAUDE.md`, and add their lines to `rules/index.md`
+
 ### 1.2.0
 
 - Changed:

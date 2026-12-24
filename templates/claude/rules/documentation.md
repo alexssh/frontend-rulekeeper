@@ -1,7 +1,8 @@
 # Documentation of the code
 
-How to write the JSDoc and the comments. The language conventions are in [`language.md`](language.md).
-The place for the other knowledge of the project is in [`knowledge.md`](knowledge.md).
+How to write the JSDoc and the comments. The language conventions are in [`language.md`](../shared/language.md).
+The place for the other knowledge of the project is in [`knowledge.md`](../shared/knowledge.md).
+The file belongs to the project. Change a rule here when it does not fit, and do not write an exception for it.
 
 The JSDoc is the documentation of the code. An editor shows it on each use, so the reader gets it at the point of use.
 

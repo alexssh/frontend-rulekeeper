@@ -31,13 +31,14 @@ A file such as `migration.md` or `MIGRATION.md` is a document of the project, no
 
 Only read in this step:
 
-| What                         | Where                                                                                                                                                         |
-| ---------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| The stack and the scripts    | `package.json`, the lockfile, the configs of the tools                                                                                                        |
-| The documents for agents     | The whole `.claude`, each `CLAUDE.md` and `AGENTS.md` (subfolders too), `CLAUDE.local.md`, `.cursor/rules`, `.cursorrules`, `.github/copilot-instructions.md` |
-| The documentation for people | The README, `docs`, `CONTRIBUTING.md`, the template of the pull request, for example `.github/pull_request_template.md`                                       |
-| CI and the release           | The files of the CI service, the changelog, the git tags, tools such as Changesets or semantic-release                                                        |
-| Git                          | The table in [Git](../../references/setup-and-migration.md#git), `git worktree list`, and `git check-ignore .claude`                                          |
+| What                         | Where                                                                                                                                                          |
+| ---------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| The stack and the scripts    | `package.json`, the lockfile, the configs of the tools                                                                                                         |
+| The documents for agents     | The whole `.claude`, each `CLAUDE.md` and `AGENTS.md` (subfolders too), `CLAUDE.local.md`, `.cursor/rules`, `.cursorrules`, `.github/copilot-instructions.md`  |
+| The documentation for people | The README, `docs`, `CONTRIBUTING.md`, the template of the pull request, for example `.github/pull_request_template.md`                                        |
+| CI and the release           | The files of the CI service, the changelog, the git tags, tools such as Changesets or semantic-release                                                         |
+| The workflow                 | `git log` and the branches: a permanent branch, the form of the messages, merge commits or a squash, tags. Also `CONTRIBUTING.md` and the documents for agents |
+| Git                          | The table in [Git](../../references/setup-and-migration.md#git), `git worktree list`, and `git check-ignore .claude`                                           |
 
 Run the checks of the project one time and write down the result, for example the scripts `lint`, `typecheck` and `test`. Read each script first, and run only a check that changes no file. A check that fails already isn't a problem of the migration.
 
@@ -55,19 +56,21 @@ When `.claude/shared` already has the files of [the template](../../references/s
 
 Go through the documents for agents section by section. Give each section, rule and setting one line with its new place:
 
-| What the user has                                                                               | Its new place                                                                                                    |
-| ----------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------- |
-| What the project is, its structure, commands and CI                                             | The same section of the main document                                                                            |
-| A rule of one feature or folder                                                                 | A file in `.claude/rules` with `paths`                                                                           |
-| A rule for the whole project that the template has too                                          | Nothing new, when both say the same. Name the shared file                                                        |
-| A rule for the whole project that the template doesn't have                                     | A rule file without `paths`, for example `.claude/rules/code.md`. The shared files stay as the template has them |
-| A rule that contradicts the template or a document of a tool                                    | A question to the user. The answer goes into `exceptions.md`, or changes the shared file                         |
-| A known problem, a plan, an old `TODO`                                                          | `gaps.md`                                                                                                        |
-| A list of words                                                                                 | The glossary                                                                                                     |
-| `settings.json`                                                                                 | The same file, with the missing `ask` rules of the template added. Each value of the user stays                  |
-| `settings.local.json`, skills, agents, commands, hooks, worktrees, each other file of `.claude` | The same path, without a change                                                                                  |
-| `.claude/rules/*.md`                                                                            | The same path, with a line in `index.md`                                                                         |
-| The documentation for people, the rules of other agents                                         | They stay where they are. Link from the main document to a file that an agent needs                              |
+| What the user has                                                                               | Its new place                                                                                                   |
+| ----------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| What the project is, its structure and commands                                                 | The same section of the main document                                                                           |
+| The branches, permissions, commits, review, pull request, CI, merge and release                 | The same section of `.claude/workflow.md`, in the place of the standard rule. Not an exception                  |
+| How to write the code, the JSDoc and the comments                                               | `.claude/rules/code-style.md` or `documentation.md`, in the place of the standard rule. Not an exception        |
+| A rule of one feature or folder                                                                 | A file in `.claude/rules` with `paths`                                                                          |
+| A rule for the whole project that the template has too                                          | Nothing new, when both say the same. Name the shared file                                                       |
+| A rule for the whole project that the template doesn't have                                     | A rule file without `paths`, for example `.claude/rules/seo.md`. The shared files stay as the template has them |
+| A rule that contradicts the template or a document of a tool                                    | A question to the user. The answer goes into `exceptions.md`, or changes the shared file                        |
+| A known problem, a plan, an old `TODO`                                                          | `gaps.md`                                                                                                       |
+| A list of words                                                                                 | The glossary                                                                                                    |
+| `settings.json`                                                                                 | The same file, with the missing `ask` rules of the template added. Each value of the user stays                 |
+| `settings.local.json`, skills, agents, commands, hooks, worktrees, each other file of `.claude` | The same path, without a change                                                                                 |
+| `.claude/rules/*.md`                                                                            | The same path, with a line in `index.md`                                                                        |
+| The documentation for people, the rules of other agents                                         | They stay where they are. Link from the main document to a file that an agent needs                             |
 
 An `ask` rule is stronger than an `allow` rule in Claude Code. When the user allows a command that the template has in `ask`, ask which one stays.
 
@@ -87,15 +90,15 @@ An `ask` rule is stronger than an `allow` rule in Claude Code. When the user all
 
 **The versions**
 
-| The project                                     | What to do                                                                             |
-| ----------------------------------------------- | -------------------------------------------------------------------------------------- |
-| Has a release tool, for example Changesets      | Keep it. Write its steps in the group `Release` of the main document                   |
-| Has a changelog and changes the version by hand | Ask if a tool takes it over, and which one. Without an answer, write the steps by hand |
-| Has neither                                     | Ask as in [Versions](../../references/setup-and-migration.md#versions)                 |
+| The project                                     | What to do                                                                                    |
+| ----------------------------------------------- | --------------------------------------------------------------------------------------------- |
+| Has a release tool, for example Changesets      | Keep it. Write its steps in `Release` of `workflow.md`, and its commands in the main document |
+| Has a changelog and changes the version by hand | Ask if a tool takes it over, and which one. Without an answer, write the steps by hand        |
+| Has neither                                     | Ask as in [Versions](../../references/setup-and-migration.md#versions)                        |
 
 ## 3. Ask and show the plan
 
-Ask all questions in one message, with your proposed answer for each: the contradictions, the main document, [the language](../../references/setup-and-migration.md#the-language) of the new documents, the versions, CI when there is none, the steps before a pull request, and facts that the files don't show. For these steps, propose the ones that the project already has in `CONTRIBUTING.md`, in the template of the pull request or in the documents for agents, or "none". For the language, propose the one that the documents and the commits of the project already have. Write the consequences of the answers by [Choices](../../references/setup-and-migration.md#choices). For a contradiction, say how the work of Claude changes with each rule.
+Ask all questions in one message, with your proposed answer for each: the contradictions, the main document, [the language](../../references/setup-and-migration.md#the-language) of the new documents, the versions, CI when there is none, [the workflow](../../references/setup-and-migration.md#the-workflow), and facts that the files don't show. For the workflow, propose the way that the project already has, with the place where you saw it, and not the standard text of the template. The history shows a habit and not a decision, so ask for a yes. For the language, propose the one that the documents and the commits of the project already have. Write the consequences of the answers by [Choices](../../references/setup-and-migration.md#choices). For a contradiction, say how the work of Claude changes with each rule.
 
 Then show the plan and wait until the user agrees:
 
@@ -111,7 +114,7 @@ Then show the plan and wait until the user agrees:
 - Config: <the fields of each tool with the reason, or "none">
 - Language: <of the new documents, the comments and the commits>
 - Versions and CI: <what stays and what is new>
-- Before a pull request: <the steps, or "none">
+- Workflow: <each section of `workflow.md`, with the way of the project>
 - Doesn't change: the code, <the tools that stay>
 - Gaps: <the open points>
 ```
@@ -140,11 +143,11 @@ The command copies also the files behind a link, and names each link that opens 
 4. **The tools**: install each tool of the plan, by the section [Tools](../../references/setup-and-migration.md#tools).
 5. **The documents**: copy [the template](../../references/setup-and-migration.md#the-template) without an overwrite, or run the tool that creates the documents. When the main document is `CLAUDE.md` in the root, use `--main CLAUDE.md`. The files of the user stay as they are.
 
-   The command names each file that the user and the template both have. Compare each one by hand: `CLAUDE.md`, the files of `rules`, `references/glossary.md` and `shared`. Add the missing parts of the template to the file of the user. When a tool moved or replaced files, bring back from the backup each file that the new documents don't have.
+   The command names each file that the user and the template both have. Compare each one by hand: `CLAUDE.md`, `workflow.md`, the files of `rules`, `references/glossary.md` and `shared`. Add the missing parts of the template to the file of the user. When a tool moved or replaced files, bring back from the backup each file that the new documents don't have.
 
 6. **The move**: go through the table line by line. Keep the meaning of each rule, and keep its text when a shorter one loses something. Keep the language of the user's texts, unless the user agreed to a translation. Write each file that keeps a text of the user against `language.md` into `exceptions.md`, also without a check of the documents: the review and the audit then don't report it. At the end, run the command `index` of [the template](../../references/setup-and-migration.md#the-template).
 7. **Settings**: add the missing `ask` rules of the template with the command `settings` of [the template](../../references/setup-and-migration.md#the-template). Remove a rule again when the user wants the command without a question.
-8. **The main document, the versions and CI**: by the sections of `setup-and-migration.md` and the answers of the user.
+8. **The main document, the workflow, the code and the JSDoc, the versions and CI**: by the sections of `setup-and-migration.md` and the answers of the user.
 9. **The config and the scripts**: configure each tool, and add its check of the documents to the script `lint`. Change no other script.
 
 Format only the files that you created, with the formatter of the project when it has one. Never run it on the whole project. Don't format `.claude/shared`: add it to the ignore file of the formatter by [The record](../../references/setup-and-migration.md#the-record).

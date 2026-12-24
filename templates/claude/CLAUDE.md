@@ -34,43 +34,29 @@ TODO: Add the commands of this group, for example `npm run build`. Remove the gr
 
 ### Release
 
-Run them only by the steps of [`release.md`](shared/release.md).
+Run them only by the section `Release` of [`workflow.md`](workflow.md).
 
 TODO: Add the commands or the steps of a release, for example `npm run version:bump`. Remove the group when the project has no versions.
 
-## CI
-
-TODO: Write what starts CI and what it does. Write "The project has no CI." when it has none.
-
-| When                       | What CI does               |
-| -------------------------- | -------------------------- |
-| Pull request               | TODO: the checks           |
-| Merge into the main branch | TODO: for example a deploy |
-
-## Before a pull request
-
-The agent does these steps after the review and before it opens the pull request.
-
-TODO: Add each step as an item: a skill, a command or a check by hand, for example "Run `npm run test:e2e`". Remove the section when there are none.
-
 ## Documents
+
+### Workflow
+
+How a change goes from the branch to the release. The file belongs to the project.
+
+- @workflow.md
 
 ### Shared rules
 
 The general rules of the work. The section `Shared rules and exceptions` of `knowledge.md` says how to change them.
 
 - @shared/work-with-user.md
-- @shared/workflow.md
 - @shared/language.md
-- @shared/code-style.md
-- @shared/documentation.md
 - @shared/knowledge.md
 
-Claude does not load these files. Read each one at its moment:
+Claude does not load this file. Read it at its moment:
 
-- [Pull request](shared/pull-request.md): before a review, a pull request, a wait for CI or a merge.
-- [Release](shared/release.md): before a change of the version or the changelog, and before a publish. TODO: Remove this line, the group `Release` and the file when the project has no versions. Remove only this note when it has them.
-- [Documents](shared/documents.md): before you change this file, or create, split or shorten a rule file.
+- [Documents](shared/documents.md): before you change this file or `workflow.md`, or create, split or shorten a rule file.
 
 ### Project rules
 

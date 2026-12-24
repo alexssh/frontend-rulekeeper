@@ -10,8 +10,9 @@ This skill brings the changes of the author and keeps the changes of the user. W
 
 - Talk in the language of the user.
 - Change nothing before the user agrees to the plan.
-- Change only the files of `.claude/shared`, the record, the lines of the shared rules in the main document, and `.claude/rules/exceptions.md` after a yes.
+- Change only the files of `.claude/shared`, the record, the lines of the shared rules in the main document, and `.claude/rules/exceptions.md` after a yes. [A file that moved into the project](#a-file-that-moved-into-the-project) also changes the files that its steps name.
 - Never touch a file of `.claude/shared` that the template never had: it belongs to the project.
+- Never change `.claude/workflow.md` or a file of `.claude/rules`: they belong to the project after the first copy, and the record doesn't have them. The only cases are `exceptions.md` and [a file that moved into the project](#a-file-that-moved-into-the-project), both after a yes.
 
 ## The files
 
@@ -58,6 +59,16 @@ node "${CLAUDE_PLUGIN_ROOT}/scripts/template.mjs" status
 
 5. Read the sections of the changelog of the plugin after the version of the record. They give the reason of each change of the author. Use them in the questions.
 
+### A file that moved into the project
+
+The changelog can say that a removed shared file is now a file of the project, for example `.claude/workflow.md` or `.claude/rules/code-style.md`. The project loses its rules when you only delete the old file. Put the move into the plan, and do it before the deletion:
+
+1. Create the new file from the text that the project has now, with its own changes. Take the form from the template of the plugin. When the project already has the new file, only compare them.
+2. Put each exception from the old file into the new one, in the place of its rule. Remove it from `exceptions.md`.
+3. Move the sections of the main document that the changelog names, for example `CI`. Keep the commands there.
+4. Change each link to the old file, and the links inside the moved one. For a rule file, run `node "${CLAUDE_PLUGIN_ROOT}/scripts/template.mjs" index`.
+5. Show the user where each rule went.
+
 ## 2. Merge a file that both changed
 
 Use a new temporary folder outside the project. The command doesn't change the project:
@@ -93,6 +104,7 @@ Ask all questions in one message, with your proposed answer for each. Then show 
 - Take from the template: <files, with what changed and why>
 - Merge: <files, with the answer for each conflict and its consequence>
 - Add: <files, with the line in the main document>
+- Move into the project: <old file → new file, with the exceptions that go into it, or "none">
 - Delete: <files, with the line in the main document>
 - Keep as a file of the project: <files, or "none">
 - Skip: <files with the reason, or "none">
@@ -102,7 +114,7 @@ Ask all questions in one message, with your proposed answer for each. Then show 
 
 ## 4. Do the update
 
-1. Prepare the branch by the workflow of the project, for example `.claude/shared/workflow.md`. Without a workflow, work in the active branch.
+1. Prepare the branch by the workflow of the project, for example `.claude/workflow.md`. Without a workflow, work in the active branch.
 2. Write each file of the plan. Delete a file only when the plan names it. Take a file of the template with the command below. It refuses a file that the user changed: add `--overwrite` only when the user selected the text of the template.
 
 ```bash
@@ -129,7 +141,7 @@ Don't format the files of `.claude/shared`: a formatted file gets another hash. 
 2. Read `.claude/rules/exceptions.md` and the rule files. Name each exception or rule that names a changed or deleted shared rule.
 3. Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/rules-check.mjs"` and `node "${CLAUDE_PLUGIN_ROOT}/scripts/template.mjs" status`. The first finds links and imports of a deleted file, and the second says `Up to date`.
 4. Run the check of the documents of the project, when it has one, and the group `Checks` when the main document names it. Stop the fixes of steps 1 to 4 after three rounds, and ask the user.
-5. Run `git diff --stat`. Only `.claude/shared`, the record, the main document and `exceptions.md` changed.
+5. Run `git diff --stat`. Only `.claude/shared`, the record, the main document, `exceptions.md` and the files that moved into the project changed.
 
 Then tell the user, in short:
 

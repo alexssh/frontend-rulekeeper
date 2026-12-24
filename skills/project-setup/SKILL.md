@@ -47,7 +47,7 @@ Ask in one message, and propose an answer to each question, so that the user can
 5. **The versions**: does the project need versions with a changelog? Propose "no" for a site or an app that deploys each merge, and "yes" for a package on npm or a product that people install. npm needs a version for each publish.
 6. **The language of the documents**: in which language are the documents for Claude, the comments and the commits? Propose English, because each model and most contributors read it, and the check of the language knows only English. The shared rules stay in English in each case.
 7. **CI and the host**: is the repository on GitHub, and do the checks run there for each pull request? Where does the project run?
-8. **Before a pull request**: the review by the rules runs always. Does the project need more steps, for example a security review, e2e tests or a check by hand? Propose "none" for a new project.
+8. **The workflow**: how does a change get into the main branch? Ask by [The workflow](../../references/setup-and-migration.md#the-workflow), and propose the standard text of the template.
 9. **Git**: only when the folder isn't a repository. Propose `git init -b main`.
 
 Explain a choice in plain words when the user doesn't know the tool. "Not decided yet" is an answer: it goes into `gaps.md`.
@@ -72,9 +72,8 @@ Then show the plan and wait until the user agrees:
 - Versions: <the changelog, the scripts and where the last release is, or "none">
 - Language: <of the documents, the comments and the commits>
 - CI: <the workflow and what starts it, or "none">
-- Before a pull request: <the steps, or "none">
+- Workflow: <the standard text, or each difference from it: branches, permissions, review, merge, release>
 - Permissions: the `ask` rules of the template in `.claude/settings.json`
-- Exception: <the one for a project without a remote, or "none">
 - Not decided: <the open points, or "none">
 ```
 
@@ -118,11 +117,13 @@ Follow these sections of [`setup-and-migration.md`](../../references/setup-and-m
 2. [The template](../../references/setup-and-migration.md#the-template): copy it and fill it, or let the tool create the documents.
 3. [Versions](../../references/setup-and-migration.md#versions): by the answer of the user.
 4. [The main document](../../references/setup-and-migration.md#the-main-document): it's `.claude/CLAUDE.md` here.
-5. [CI](../../references/setup-and-migration.md#ci): only when the user wants it.
+5. [The workflow](../../references/setup-and-migration.md#the-workflow): change `.claude/workflow.md` by the answers of the user.
+6. [The code and the JSDoc](../../references/setup-and-migration.md#the-code-and-the-jsdoc): keep the standard text.
+7. [CI](../../references/setup-and-migration.md#ci): only when the user wants it.
 
 Claude Code creates `.claude/settings.local.json` when the user allows a command, also during this setup. Keep it. When a tool moves `.claude`, bring the file back right after it.
 
-Leave the other documents as they are, except `exceptions.md` for a project without a remote or with another [language](../../references/setup-and-migration.md#the-language). The project has no features yet, so it needs no rule files, and the glossary gets a word only when the user named one with a special meaning.
+Leave the other documents as they are, except `exceptions.md` for a project with another [language](../../references/setup-and-migration.md#the-language). The project has no features yet, so it needs no more rule files, and the glossary gets a word only when the user named one with a special meaning.
 
 ## 6. Check and finish
 
@@ -131,7 +132,7 @@ Leave the other documents as they are, except `exceptions.md` for a project with
 3. Run the check of the documents, when a tool brought one, and fix what it shows. Stop the fixes of steps 2 to 4 after three rounds: name each problem that stays in the report and in `gaps.md`, and ask the user.
 4. Run `node "${CLAUDE_PLUGIN_ROOT}/scripts/rules-check.mjs"`. It finds each `TODO:` that stays, each wrong link, each command that `package.json` doesn't have, and each script without a line in `Commands`. Fix what it shows. Then run `node "${CLAUDE_PLUGIN_ROOT}/scripts/language-check.mjs"` and fix the true problems. When steps 3 and 4 changed a file, run the group `Checks` one more time.
 5. Start `dev`, check that the page answers, and stop it. Skip this for a project without a server.
-6. Read `CLAUDE.md` one more time as a person who doesn't know the project.
+6. Read `CLAUDE.md` and `workflow.md` one more time as a person who doesn't know the project.
 
 Then tell the user, in short:
 

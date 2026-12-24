@@ -15,7 +15,7 @@ It counts only the checks of the last local commit. After a merge, get the main 
 
 | Exit code | Meaning                                                  | What to do                                                                                                |
 | --------- | -------------------------------------------------------- | --------------------------------------------------------------------------------------------------------- |
-| 0         | Each check passes                                        | Go on by the rules of the project, for example `.claude/shared/pull-request.md`                           |
+| 0         | Each check passes                                        | Go on by the rules of the project, for example `.claude/workflow.md`                                      |
 | 1         | A check fails. The output has its link                   | Read its log, for example with `gh run view <id> --log-failed`. Follow the rules of the project for a fix |
 | 2         | The arguments or `gh` are wrong                          | Show the error. Ask the user to run `gh auth login` when the login is missing                             |
 | 3         | No checks after 5 minutes, or no result after 30 minutes | Tell the user and stop. Start it again only after an answer                                               |

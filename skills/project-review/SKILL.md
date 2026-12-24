@@ -35,7 +35,7 @@ A project can say how to review it: what to check, what to skip, which commands 
 - a file about the review in `.claude/rules` or in the imported documents;
 - `REVIEW.md` in the root.
 
-The steps of a pull request that say when to start a review, and the section `Before a pull request`, are not such rules. Do not start another review from them.
+The workflow of the project, for example `.claude/workflow.md`, says when to start a review. Its steps are not such rules. Do not start another review from them.
 
 The rules of the review are stronger than the steps of this skill. Only the limit stays: the review changes no file. Put a step that changes files in `Not verified`. Name there also each part that these rules skip.
 

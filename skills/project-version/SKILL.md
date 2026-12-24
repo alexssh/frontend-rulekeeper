@@ -5,7 +5,7 @@ description: 'Sets the next version of a web project in package.json, the lockfi
 
 # Project version
 
-Sets a version, or prints the notes of one. The rules of the project say when a version is necessary, for example `.claude/shared/release.md`. Follow them first: this skill gives only the commands.
+Sets a version, or prints the notes of one. The rules of the project say when a version is necessary, for example the section `Release` of `.claude/workflow.md`. Follow them first: this skill gives only the commands.
 
 The script needs Node and no other package. When `node` is missing, change the same files by hand and say it in the report.
 
