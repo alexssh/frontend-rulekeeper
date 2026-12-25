@@ -1,6 +1,6 @@
 # Changelog
 
-### Unpublished
+### 2.0.1
 
 - Fixed:
   - `knowledge.md`: Claude reads `documents.md` also before a change of `workflow.md`. `CLAUDE.md` and `documents.md` said it already, and this rule did not name the file
